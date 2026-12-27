@@ -47,6 +47,7 @@ final class SmsReceiver extends BroadcastReceiver {
             return;
         }
         String messageBody = body.toString();
+        String messageSender = sender;
         Context appContext = context.getApplicationContext();
         PendingResult pendingResult = goAsync();
         Thread thread = new Thread(() -> {
@@ -59,7 +60,7 @@ final class SmsReceiver extends BroadcastReceiver {
                     showIfEnabled(appContext, "转发配置无效，请打开应用检查");
                     return;
                 }
-                send(webhook, sender, messageBody);
+                send(webhook, messageSender, messageBody);
                 showIfEnabled(appContext, "最近一条短信已转发到钉钉");
             } catch (IOException | GeneralSecurityException | JSONException exception) {
                 showIfEnabled(appContext, "最近转发失败，请检查网络和 Webhook");
